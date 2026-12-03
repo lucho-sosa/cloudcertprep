@@ -149,6 +149,21 @@ create policy platform_stats_read on public.platform_stats
 
 
 -- ---------------------------------------------------------------------
+-- 3b. Base table grants -- REQUIRED, separate from RLS
+-- ---------------------------------------------------------------------
+-- RLS policies only filter WHICH rows a role can see/touch once that role
+-- already has the underlying table-level privilege. Postgres checks the
+-- GRANT first; without it every request is rejected before RLS even runs
+-- (PostgREST surfaces this as a flat 403, not an empty result set). New
+-- tables grant nothing to `authenticated`/`anon` by default, so this step
+-- is required, not optional, even though it's easy to forget since RLS
+-- does all the interesting filtering work.
+grant select, insert, update, delete on public.exam_attempts to authenticated;
+grant select, insert, update, delete on public.attempt_questions to authenticated;
+grant select, insert, update, delete on public.domain_progress to authenticated;
+
+
+-- ---------------------------------------------------------------------
 -- 5. increment_platform_stat() + triggers -- OPTIONAL (feeds section 4)
 -- ---------------------------------------------------------------------
 create or replace function public.increment_platform_stat(stat_name text, amount integer default 1)
