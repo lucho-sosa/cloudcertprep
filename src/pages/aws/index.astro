@@ -7,17 +7,15 @@
  * Pages `_redirects` rule also handles this at the edge, but the Astro redirect
  * covers the static build output directly.
  *
- * When a second provider ships (getActiveProviders().length >= 2), this page
- * should be replaced with a real Provider_Landing per R1.7.
+ * R1.7's real Provider_Landing (for when a second provider ships) is still not
+ * built. This personal fork added a second provider (gcp/ACE) without taking on
+ * that page, so for now BOTH /aws and /gcp always collapse to `/` with a 301,
+ * same as the original single-provider behavior, rather than rendering an
+ * empty page. Replace this with a real Provider_Landing (per-provider hub
+ * listing its certs) if/when that is worth building.
  *
  * Satisfies: R1.5.
  */
-import { getActiveProviders } from '../../data/certifications'
 
-const providers = getActiveProviders()
-const singleProviderAws = providers.length === 1 && providers[0] === 'aws'
-
-if (singleProviderAws) {
-  return Astro.redirect('/', 301)
-}
+return Astro.redirect('/', 301)
 ---

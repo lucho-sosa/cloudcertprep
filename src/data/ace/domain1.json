@@ -1,0 +1,189 @@
+[
+  {
+    "id": "ace-q001",
+    "taskStatement": "1.1",
+    "services": [
+      "Resource Manager"
+    ],
+    "question": "In the Google Cloud resource hierarchy, which statement about parent-child relationships is correct?",
+    "options": {
+      "A": "A project can have multiple parent folders simultaneously for shared access.",
+      "B": "All resources except the organization (the topmost resource) have exactly one parent.",
+      "C": "Folders can exist without belonging to an organization resource.",
+      "D": "A folder can have multiple parent organizations to support multi-company structures."
+    },
+    "answer": "B",
+    "explanation": "All resources in the Google Cloud hierarchy have exactly one parent, except the organization resource, which sits at the top and has no parent of its own.\nA project cannot have multiple parent folders, since the hierarchy is strictly tree-shaped, not a graph. A folder always requires an organization resource to exist, so it cannot be a standalone container. Organizations are the root of the hierarchy, so they cannot themselves have a parent, and there is no mechanism for a folder to belong to more than one organization.",
+    "isMultiAnswer": false,
+    "lastVerified": "2026-12-03"
+  },
+  {
+    "id": "ace-q002",
+    "taskStatement": "1.1",
+    "services": [
+      "Resource Manager",
+      "Cloud Identity"
+    ],
+    "question": "Your company uses Google Workspace. An employee with a managed account creates their first Google Cloud project, and no organization resource exists yet for the domain. What happens?",
+    "options": {
+      "A": "Project creation fails until an administrator manually creates an organization resource.",
+      "B": "The project is created without an organization, and can later be migrated.",
+      "C": "Google Cloud automatically provisions an organization resource and associates the new project with it.",
+      "D": "The project is created under a default folder named \"Unassigned\"."
+    },
+    "answer": "C",
+    "explanation": "When a user with a managed Google Workspace or Cloud Identity account creates their first Google Cloud project, Google Cloud automatically provisions an organization resource and associates the new project with it, with no manual setup required.\nThis differs from unmanaged accounts, such as a personal Gmail account, where a project can be created without any organization at all. There is also no default \"Unassigned\" folder created during this process.",
+    "isMultiAnswer": false,
+    "lastVerified": "2026-12-03"
+  },
+  {
+    "id": "ace-q003",
+    "taskStatement": "1.1",
+    "services": [
+      "Resource Manager",
+      "Cloud Identity"
+    ],
+    "question": "A developer's Google account is associated with an organization resource through Cloud Identity. Which statement is true?",
+    "options": {
+      "A": "The developer can choose to create a project that is not associated with any organization.",
+      "B": "The developer must create every project within an organization; it's not possible to create an orgless project.",
+      "C": "The developer can create orgless projects only if granted the Project Creator role at the organization level.",
+      "D": "The developer can create orgless projects only within the free tier."
+    },
+    "answer": "B",
+    "explanation": "Once a user's account is associated with an organization resource, Google Cloud does not allow that account to create project resources that are not associated with an organization, as stated explicitly in the resource hierarchy documentation.\nNo IAM role, including Project Creator, changes this restriction, and the free-tier orgless project path only applies to accounts that have no organization association in the first place.",
+    "isMultiAnswer": false,
+    "lastVerified": "2026-12-03"
+  },
+  {
+    "id": "ace-q004",
+    "taskStatement": "1.1",
+    "services": [
+      "Resource Manager"
+    ],
+    "question": "When a managed user creates a new project without specifying a parent, which organization does it belong to by default, and can this be changed?",
+    "options": {
+      "A": "It defaults to the organization with the oldest creation time, and cannot be changed.",
+      "B": "It defaults to the user's associated (home) organization, and a user with sufficient permissions can specify a different organization resource.",
+      "C": "It is always created without an organization, then auto-assigned later.",
+      "D": "It defaults to the organization of whichever folder was accessed last in the console."
+    },
+    "answer": "B",
+    "explanation": "By default, a new project created by a managed user is associated with that user's home organization, though a user with sufficient permissions can explicitly specify a different organization resource at creation time.\nThis default has nothing to do with resource age or which folder was last viewed in the console, and a managed user's project is never created without an organization.",
+    "isMultiAnswer": false,
+    "lastVerified": "2026-12-03"
+  },
+  {
+    "id": "ace-q005",
+    "taskStatement": "1.1",
+    "services": [
+      "Resource Manager",
+      "Cloud Identity"
+    ],
+    "question": "Which statement correctly describes the \"owner\" field of an organization resource?",
+    "options": {
+      "A": "It is the email address of the Google Workspace super admin and can be transferred to another admin.",
+      "B": "It is the Google Workspace/Cloud Identity customer ID from the Directory API, set at creation and cannot be changed afterward.",
+      "C": "It is a list of IAM principals granted the Organization Administrator role.",
+      "D": "It is automatically set to the billing account ID linked to the organization."
+    },
+    "answer": "B",
+    "explanation": "The owner field of an organization resource holds the Google Workspace or Cloud Identity customer ID retrieved from the Directory API, a value that is set once at creation time and cannot be changed afterward.\nIt is not an individual admin's email address and is not transferable, it is not a list of IAM principals, and it has no relationship to the billing account linked to the organization.",
+    "isMultiAnswer": false,
+    "lastVerified": "2026-12-03"
+  },
+  {
+    "id": "ace-q006",
+    "taskStatement": "1.1",
+    "services": [
+      "Resource Manager",
+      "IAM",
+      "Cloud Billing"
+    ],
+    "question": "Immediately after an organization resource is created, which IAM roles are granted to the entire Workspace/Cloud Identity domain by default?",
+    "options": {
+      "A": "Owner and Editor, so existing workflows are unaffected.",
+      "B": "Organization Administrator and Security Admin.",
+      "C": "Project Creator and Billing Account Creator, so users can continue creating projects and billing accounts as before.",
+      "D": "No roles are granted; an administrator must configure IAM manually before anyone can act."
+    },
+    "answer": "C",
+    "explanation": "When an organization resource is created, its initial IAM policy automatically grants the Project Creator and Billing Account Creator roles to the entire Workspace/Cloud Identity domain, preserving the ability of existing users to keep creating projects and billing accounts exactly as they could before the organization existed.\nOwner and Editor are project-level roles and are not granted at the domain level, Organization Administrator and Security Admin are not granted automatically, and it is false that no roles are granted by default.",
+    "isMultiAnswer": false,
+    "lastVerified": "2026-12-03"
+  },
+  {
+    "id": "ace-q007",
+    "taskStatement": "1.1",
+    "services": [
+      "Resource Manager",
+      "IAM"
+    ],
+    "question": "A company wants to give each department's lead full administrative control over only their department's projects, while keeping company-wide policies enforced from the top. What resource hierarchy feature supports this, and what prerequisite does it have?",
+    "options": {
+      "A": "Labels on projects; no prerequisite.",
+      "B": "Folders, which require an organization resource to exist.",
+      "C": "Folders, which can be created with or without an organization resource.",
+      "D": "Multiple billing accounts, one per department."
+    },
+    "answer": "B",
+    "explanation": "Folders function as sub-organizations: they let you delegate full administrative control over a subset of resources, for example to a department lead, while organization-level policies still apply from above through inheritance, and they require an organization resource to exist since they cannot be created standalone.\nLabels are just metadata for filtering and carry no administrative or policy-inheritance capability, and multiple billing accounts address cost allocation, not resource administration or isolation.",
+    "isMultiAnswer": false,
+    "lastVerified": "2026-12-03"
+  },
+  {
+    "id": "ace-q008",
+    "taskStatement": "1.1",
+    "services": [
+      "Resource Manager"
+    ],
+    "question": "Which pair of project attributes correctly distinguishes the project resource ID from the project resource number?",
+    "options": {
+      "A": "Both are auto-generated by Google Cloud and neither can be customized.",
+      "B": "The project resource ID is auto-generated and read-only; the project resource number is a customizable, human-chosen name.",
+      "C": "The project resource ID is a unique identifier you can customize at creation; the project resource number is automatically assigned by Google Cloud and is read-only.",
+      "D": "The project resource ID and project resource number are interchangeable names for the same display name field."
+    },
+    "answer": "C",
+    "explanation": "The project resource ID is a unique identifier that you customize when you create the project, while the project resource number is automatically assigned by Google Cloud and is read-only, so you cannot choose or change it.\nNeither of these is the same as the mutable display name shown in the console, which can differ from the project ID entirely.",
+    "isMultiAnswer": false,
+    "lastVerified": "2026-12-03"
+  },
+  {
+    "id": "ace-q009",
+    "taskStatement": "1.1",
+    "services": [
+      "Resource Manager"
+    ],
+    "question": "A user signs up for the Google Cloud Free Program using a personal Gmail account with no Cloud Identity or Workspace association. Where does their new project sit in the resource hierarchy?",
+    "options": {
+      "A": "It is automatically placed under a default organization created for all Gmail users.",
+      "B": "The project can be the top of its own hierarchy, with no parent organization or folder, since it was created by a free trial/free tier user.",
+      "C": "It is rejected until the user joins an existing organization.",
+      "D": "It is placed under a hidden system folder managed by Google."
+    },
+    "answer": "B",
+    "explanation": "A project can be the top of its own resource hierarchy, with no parent organization or folder, but only when it is created by a free trial or free tier user who has no Cloud Identity or Workspace association.\nThere is no shared or default organization automatically created for personal Gmail accounts, project creation in this scenario is explicitly supported rather than rejected, and no hidden system folder is involved.",
+    "isMultiAnswer": false,
+    "lastVerified": "2026-12-03"
+  },
+  {
+    "id": "ace-q010",
+    "taskStatement": "1.1",
+    "services": [
+      "Resource Manager",
+      "IAM"
+    ],
+    "question": "What is a key administrative benefit of applying IAM roles and organization policies at the organization resource level rather than per-project?",
+    "options": {
+      "A": "It bypasses the need for billing accounts on child projects.",
+      "B": "It is the only way to use Cloud Storage.",
+      "C": "Roles and policies are inherited by every folder and project in the hierarchy, giving centralized control and preventing shadow or rogue projects from escaping oversight.",
+      "D": "It automatically encrypts all data in child projects with customer-managed keys (CMEK)."
+    },
+    "answer": "C",
+    "explanation": "Applying IAM roles and organization policies at the organization level means they are inherited by every folder and project beneath it, giving administrators centralized visibility and control and preventing shadow projects or rogue administrators from operating outside of oversight.\nThis has no effect on whether billing accounts are required, has no bearing on using Cloud Storage, and does not automatically apply customer-managed encryption keys (CMEK), which must be configured explicitly per resource.",
+    "isMultiAnswer": false,
+    "lastVerified": "2026-12-03"
+  }
+]

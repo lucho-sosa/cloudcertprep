@@ -33,6 +33,9 @@ const CERT_LOADERS: Record<string, Record<number, DomainLoader>> = {
     4: () => import('./aif-c01/domain4.json'),
     5: () => import('./aif-c01/domain5.json'),
   },
+  'ace': {
+    1: () => import('./ace/domain1.json'),
+  },
 }
 
 /**

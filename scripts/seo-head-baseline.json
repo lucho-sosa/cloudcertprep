@@ -478,6 +478,35 @@
       "{\"@context\":\"https://schema.org\",\"@type\":\"HowTo\",\"@id\":\"https://www.cloudcertprep.io/contribute#how-to-contribute\",\"name\":\"How to contribute to CloudCertPrep\",\"description\":\"Ways to contribute to CloudCertPrep, the MIT-licensed open-source AWS certification practice platform: add or improve questions, report errors, write study content, or contribute code.\",\"mainEntityOfPage\":\"https://www.cloudcertprep.io/contribute\",\"publisher\":{\"@id\":\"https://www.cloudcertprep.io/#organization\"},\"step\":[{\"@type\":\"HowToStep\",\"name\":\"Add or improve questions\",\"text\":\"Question banks live as plain JSON under src/data, one file per exam domain. Add or correct questions following the schema in CONTRIBUTING.md and open a pull request; the automated validator checks your additions before review.\",\"url\":\"https://www.cloudcertprep.io/contribute#add-questions\"},{\"@type\":\"HowToStep\",\"name\":\"Report an error\",\"text\":\"Found a wrong answer or a typo? Open a GitHub issue describing the question and the correction so a maintainer or contributor can fix it.\",\"url\":\"https://www.cloudcertprep.io/contribute#report-error\"},{\"@type\":\"HowToStep\",\"name\":\"Write study content\",\"text\":\"Contribute blog articles and study guides as Markdown with validated frontmatter. Posts are reviewed via pull request and published to the blog.\",\"url\":\"https://www.cloudcertprep.io/contribute#write-content\"},{\"@type\":\"HowToStep\",\"name\":\"Contribute code\",\"text\":\"Pick up a good first issue, fork the repository, and open a pull request. The codebase is MIT licensed and built in the open on GitHub.\",\"url\":\"https://www.cloudcertprep.io/contribute#contribute-code\"}]}"
     ]
   },
+  "gcp/ace.html": {
+    "title": "Free Google Cloud Associate Cloud Engineer Practice Exam · 10+ Qs",
+    "canonical": "https://www.cloudcertprep.io/gcp/ace",
+    "meta": {
+      "description": "Free Google Cloud Associate Cloud Engineer (ACE) practice exams: 10+ questions with explanations, plus a 10-question timed mock. No signup, no ads.",
+      "og:description": "Free Google Cloud Associate Cloud Engineer (ACE) practice exams: 10+ questions with explanations, plus a 10-question timed mock. No signup, no ads.",
+      "og:image": "https://www.cloudcertprep.io/og/og-ace.png",
+      "og:image:alt": "Free Google Cloud Associate Cloud Engineer Practice Exam · 10+ Qs",
+      "og:image:height": "630",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:locale": "en_US",
+      "og:locale:alternate": "en_GB",
+      "og:site_name": "CloudCertPrep",
+      "og:title": "Free Google Cloud Associate Cloud Engineer Practice Exam · 10+ Qs",
+      "og:type": "website",
+      "og:url": "https://www.cloudcertprep.io/gcp/ace",
+      "robots": "index, follow, max-image-preview:large",
+      "twitter:card": "summary_large_image",
+      "twitter:description": "Free Google Cloud Associate Cloud Engineer (ACE) practice exams: 10+ questions with explanations, plus a 10-question timed mock. No signup, no ads.",
+      "twitter:image": "https://www.cloudcertprep.io/og/og-ace.png",
+      "twitter:image:alt": "Free Google Cloud Associate Cloud Engineer Practice Exam · 10+ Qs",
+      "twitter:title": "Free Google Cloud Associate Cloud Engineer Practice Exam · 10+ Qs",
+      "twitter:url": "https://www.cloudcertprep.io/gcp/ace"
+    },
+    "jsonld": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"Course\",\"name\":\"Google Cloud Associate Cloud Engineer (ACE) Practice Exam\",\"description\":\"Free practice exams and domain practice for the Google Cloud Associate Cloud Engineer (ACE) certification. 10 questions in 24 minutes, scored 100 to 1000.\",\"provider\":{\"@id\":\"https://www.cloudcertprep.io/#organization\"},\"url\":\"https://www.cloudcertprep.io/gcp/ace\",\"inLanguage\":\"en\",\"isAccessibleForFree\":true,\"educationalLevel\":\"Associate\",\"teaches\":\"Setting Up a Cloud Solution Environment\",\"dateModified\":\"<DATE>\",\"about\":{\"@type\":\"EducationalOccupationalCredential\",\"name\":\"Google Cloud Associate Cloud Engineer\",\"credentialCategory\":\"certification\",\"educationalLevel\":\"Associate\",\"recognizedBy\":{\"@type\":\"Organization\",\"name\":\"Google Cloud\",\"url\":\"https://cloud.google.com\"}},\"hasCourseInstance\":{\"@type\":\"CourseInstance\",\"courseMode\":\"online\"},\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\",\"category\":\"Free\"}}"
+    ]
+  },
   "index.html": {
     "title": "Free AWS Certification Practice Exams · CloudCertPrep",
     "canonical": "https://www.cloudcertprep.io/",
@@ -504,8 +533,8 @@
       "twitter:url": "https://www.cloudcertprep.io/"
     },
     "jsonld": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"ItemList\",\"name\":\"AWS Certification Practice Exams\",\"numberOfItems\":2,\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"AWS Cloud Practitioner\",\"url\":\"https://www.cloudcertprep.io/aws/clf-c02\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"AWS Certified AI Practitioner\",\"url\":\"https://www.cloudcertprep.io/aws/aif-c01\"}]}",
-      "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"@id\":\"https://www.cloudcertprep.io/#app\",\"name\":\"CloudCertPrep\",\"description\":\"Free, open-source AWS certification practice platform. 1,469+ practice questions across 2 active certifications, with timed mock exams, adaptive spaced repetition, and domain mastery analytics.\",\"url\":\"https://www.cloudcertprep.io/\",\"applicationCategory\":\"EducationalApplication\",\"operatingSystem\":\"Web\",\"isAccessibleForFree\":true,\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\"},\"publisher\":{\"@id\":\"https://www.cloudcertprep.io/#organization\"}}"
+      "{\"@context\":\"https://schema.org\",\"@type\":\"ItemList\",\"name\":\"AWS Certification Practice Exams\",\"numberOfItems\":3,\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"AWS Cloud Practitioner\",\"url\":\"https://www.cloudcertprep.io/aws/clf-c02\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"AWS Certified AI Practitioner\",\"url\":\"https://www.cloudcertprep.io/aws/aif-c01\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Google Cloud Associate Cloud Engineer\",\"url\":\"https://www.cloudcertprep.io/gcp/ace\"}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"@id\":\"https://www.cloudcertprep.io/#app\",\"name\":\"CloudCertPrep\",\"description\":\"Free, open-source AWS certification practice platform. 1,479+ practice questions across 3 active certifications, with timed mock exams, adaptive spaced repetition, and domain mastery analytics.\",\"url\":\"https://www.cloudcertprep.io/\",\"applicationCategory\":\"EducationalApplication\",\"operatingSystem\":\"Web\",\"isAccessibleForFree\":true,\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\"},\"publisher\":{\"@id\":\"https://www.cloudcertprep.io/#organization\"}}"
     ]
   },
   "privacy.html": {

@@ -47,7 +47,14 @@ const WWW_HOST = 'www.cloudcertprep.io'
  * build-script dependency.
  */
 /** Cert code must be lowercase letters, digits, and hyphens only. */
-const CERT_CODE_REGEX = /^[a-z]+-[a-z0-9]+$/
+// Was `/^[a-z]+-[a-z0-9]+$/` (hyphenated AWS exam-code shape only, e.g.
+// 'clf-c02'). Widened with an optional suffix so a bare code like 'ace'
+// (Google's ACE has no hyphenated exam-code suffix the way AWS codes do)
+// also parses. Objects that are not real certs (e.g. the PROVIDERS map's
+// 'aws'/'azure'/'gcp' keys) still get filtered out below by the
+// provider/status/level/name/shortName presence check, so widening this does
+// not risk picking up non-cert entries.
+const CERT_CODE_REGEX = /^[a-z]+(-[a-z0-9]+)?$/
 const LEVEL_LABELS = {
   foundational: 'Foundational Level',
   associate: 'Associate Level',

@@ -20,6 +20,7 @@ import { GITHUB_REPO_URL } from '../lib/constants'
 // the showcase resolves the right bank from the cert prop at build time.
 import clfDomain1 from '../data/clf-c02/domain1.json'
 import aifDomain1 from '../data/aif-c01/domain1.json'
+import aceDomain1 from '../data/ace/domain1.json'
 
 interface ShowcaseQuestion {
   id: string
@@ -32,6 +33,7 @@ interface ShowcaseQuestion {
 const DOMAIN1_BANKS: Record<string, ShowcaseQuestion[]> = {
   'clf-c02': clfDomain1 as ShowcaseQuestion[],
   'aif-c01': aifDomain1 as ShowcaseQuestion[],
+  'ace': aceDomain1 as ShowcaseQuestion[],
 }
 
 interface Props {

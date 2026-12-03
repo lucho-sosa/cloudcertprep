@@ -6,6 +6,8 @@
 
 - [Home](https://www.cloudcertprep.io/): platform overview and certification catalog
 - [About](https://www.cloudcertprep.io/about): who maintains CloudCertPrep, the question-writing methodology, and the free open-source rationale
+- [AWS Certifications](https://www.cloudcertprep.io/aws): all AWS certification tracks
+- [GCP Certifications](https://www.cloudcertprep.io/gcp): all GCP certification tracks
 - [Blog](https://www.cloudcertprep.io/blog): AWS certification study guides, exam strategy, and career articles
 - [Contribute](https://www.cloudcertprep.io/contribute): how to add questions, fix errors, or propose a new certification via GitHub
 - [Privacy Policy](https://www.cloudcertprep.io/privacy): GDPR-compliant data practices, EU hosting, no data selling
@@ -33,6 +35,14 @@
 - [Guidelines for Responsible AI](https://www.cloudcertprep.io/aws/aif-c01/guidelines-for-responsible-ai): Guidelines for Responsible AI free practice questions with explanations
 - [Security, Compliance, and Governance](https://www.cloudcertprep.io/aws/aif-c01/security-compliance-and-governance): Security, Compliance, and Governance free practice questions with explanations
 - Question Bank: 419 questions across 5 domains (Fundamentals of AI and ML, Fundamentals of Generative AI, Applications of Foundation Models, Guidelines for Responsible AI, Security, Compliance, and Governance)
+
+### Associate Level
+
+**Google Cloud Associate Cloud Engineer (ACE)**
+- [Certification Home](https://www.cloudcertprep.io/gcp/ace): 10 questions, 24 minutes, scaled scoring (700/1000 to pass)
+- Why practice here: realistic exam simulation, detailed explanations for every question, aligned to the current ACE exam guide.
+- [Setting Up a Cloud Solution Environment](https://www.cloudcertprep.io/gcp/ace/setting-up-a-cloud-solution-environment): Setting Up a Cloud Solution Environment free practice questions with explanations
+- Question Bank: 10 questions across 1 domains (Setting Up a Cloud Solution Environment)
 
 ### Coming Soon
 

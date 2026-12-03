@@ -1,0 +1,60 @@
+---
+/**
+ * /aws/:cert/domain-practice — interactive page body island (DomainPractice).
+ * Noindexed. Static Astro chrome comes from BaseLayout; AppIsland renders only
+ * the body.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+import AppIsland from '../../../components/AppIsland.tsx'
+import Breadcrumb from '../../../components/Breadcrumb.astro'
+import { CERTIFICATION_LIST, type Certification } from '../../../data/certifications'
+import { canonicalFor } from '../../../lib/seo-data'
+
+// gcp-scoped sibling of getActiveCertStaticPaths (certifications.ts), which is
+// filtered to provider === 'aws' by design (see its own doc comment) so a
+// gcp cert never prerenders under /aws/. Mirrors the same one-path-per-active-cert
+// shape, scoped to provider === 'gcp' instead.
+export function getStaticPaths() {
+  return CERTIFICATION_LIST.filter(c => c.status === 'active' && c.provider === 'gcp').map(cert => ({
+    params: { cert: cert.code },
+    props: { cert },
+  }))
+}
+
+interface Props {
+  cert: Certification
+}
+
+const { cert } = Astro.props
+const title = `${cert.shortName} Domain Practice · CloudCertPrep`
+const description = `Practice ${cert.name} questions by domain with instant feedback and adaptive spaced repetition.`
+const canonical = canonicalFor(`/${cert.provider}/${cert.code}/domain-practice`)
+
+// Orientation breadcrumb (UX only: the page is noindex, so no SEO weight).
+// During an active practice session its links are intercepted by the island's
+// leave-guard and routed through the "Leave practice?" modal.
+const breadcrumbItems = [
+  { label: 'Home', to: '/' },
+  { label: cert.shortName, to: `/${cert.provider}/${cert.code}` },
+  { label: 'Domain practice' },
+]
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} robots="noindex" noscriptDirectory={true}>
+  <div class="w-full max-w-4xl mx-auto px-4 md:px-8 pt-4 md:pt-6">
+    <Breadcrumb items={breadcrumbItems} />
+  </div>
+  {/* Static island shell: reserves the body height and shows a spinner in the
+      prerendered HTML so the page is never an empty, footer-only frame before
+      the client:only island hydrates. AppIsland removes #cc-island-fallback on
+      mount (spinner markup mirrors LoadingSpinner.tsx, kept in sync). */}
+  <div class="relative flex-1 flex flex-col min-h-[70vh]">
+    <div id="cc-island-fallback" class="absolute inset-0 flex items-center justify-center" role="status" aria-label="Loading">
+      <div class="w-12 h-12 relative">
+        <div class="absolute inset-0 border-[3px] border-text-muted/20 rounded-full"></div>
+        <div class="absolute inset-0 border-[3px] border-transparent border-t-text-primary/80 rounded-full animate-spin"></div>
+      </div>
+    </div>
+    <AppIsland client:only="react" />
+  </div>
+</BaseLayout>

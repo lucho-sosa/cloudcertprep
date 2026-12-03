@@ -1,0 +1,11 @@
+---
+/**
+ * /gcp — the Google Cloud provider hub.
+ *
+ * Mirrors src/pages/aws/index.astro: no real Provider_Landing exists yet
+ * (R1.7), so this collapses to `/` with a 301 rather than rendering an empty
+ * page now that a second provider (gcp/ACE) exists in the registry.
+ */
+
+return Astro.redirect('/', 301)
+---

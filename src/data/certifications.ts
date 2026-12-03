@@ -502,6 +502,43 @@ export const CERTIFICATIONS: Record<string, Certification> = {
       'Amazon EventBridge',
     ],
   },
+  /**
+   * ACE. Personal-fork addition (not an upstream cert): gcp/Google Cloud
+   * Associate Cloud Engineer. Only exam-guide Section 1 has a real,
+   * validated question bank (10 questions) so far, hence a single `domains`
+   * entry below rather than all four real exam sections (adding an entry
+   * with questionCount: 0 would make the mock exam + domain practice UI try
+   * to sample from an empty pool for that domain). Extend `domains` together
+   * with a new `src/data/ace/domainN.json` file as more sections get content.
+   *
+   * examQuestionCount/examTimeSeconds are scaled to the CURRENT 10-question
+   * bank, not the real exam (50 questions / 120 minutes), so the mock-exam
+   * copy ("N questions in M minutes") stays honest instead of promising
+   * content this fork does not have yet. passingScore (700) is a practice-only
+   * convention borrowed from this app's own AWS scaled-scoring model (~70%):
+   * Google does not publish a numeric scaled passing score for ACE (pass/fail
+   * only), but isPassed()/calculateScaledScore() need some numeric threshold
+   * to drive the results screen.
+   *
+   * Domain entries below are kept single-line, matching every other cert in
+   * this registry: generate-seo-assets.mjs's parseCertRegistry() parses this
+   * file with a regex that assumes exactly that shape and silently drops a
+   * cert whose body it cannot fully match (learned the hard way).
+   */
+  'ace': {
+    code: 'ace',
+    provider: 'gcp',
+    level: 'associate',
+    name: 'Google Cloud Associate Cloud Engineer',
+    shortName: 'ACE',
+    examQuestionCount: 10,
+    examTimeSeconds: 24 * 60,
+    passingScore: 700,
+    domains: [
+      { id: 1, name: 'Setting Up a Cloud Solution Environment', questionCount: 10, examProportion: 1.0, weight: 20 },
+    ],
+    status: 'active',
+  },
 }
 
 /**
