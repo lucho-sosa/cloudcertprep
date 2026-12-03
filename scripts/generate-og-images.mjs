@@ -94,7 +94,11 @@ const CARD_W = 720
 const CARD_H = 405
 
 // --- Parse cert registry (codes, short names, domains) ---
-const CERT_CODE_REGEX = /^[a-z]+-[a-z0-9]+$/
+// Previously required a hyphen (`/^[a-z]+-[a-z0-9]+$/`), which silently
+// excluded single-word cert codes (e.g. `ace`) from every target below ->
+// zero OG/card art rendered for them, with no warning. Widened to match the
+// same `[a-z0-9-]+` shape already used to capture `code` from the registry.
+const CERT_CODE_REGEX = /^[a-z][a-z0-9-]*$/
 
 function slugifyDomain(name) {
   return name
