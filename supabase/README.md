@@ -4,6 +4,8 @@ This file documents the Postgres schema that CloudCertPrep relies on. The schema
 
 If you change the schema, **update this file in the same PR**. Otherwise this drifts and becomes worse than no documentation.
 
+> **Personal fork note:** `supabase/sql/personal-bootstrap-schema.sql` is a full, runnable reconstruction of everything below (tables, RLS, the `question_mastery` view, the `get_public_*` RPCs), built for standing up a brand-new personal Supabase project for this fork (email/password auth only, no OAuth/Turnstile). It exists because no canonical migration survived in this repo (see "How schema changes are made today" below) -- if this README and that file ever disagree, this README is still the source of truth; update the SQL file to match.
+
 ---
 
 ## Tables
